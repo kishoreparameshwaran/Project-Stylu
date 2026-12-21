@@ -2,7 +2,9 @@ import initSqlJs from 'sql.js';
 import path from 'path';
 import fs from 'fs';
 
-const dbPath = path.join(__dirname, '../../data/stylu.db');
+const dbPath = process.env.VERCEL
+  ? path.join('/tmp', 'stylu-data', 'stylu.db')
+  : path.join(__dirname, '../../data/stylu.db');
 const dataDir = path.dirname(dbPath);
 
 // Ensure data directory exists

@@ -61,7 +61,9 @@ export class ImageService {
    * Save processed image to disk
    */
   public static async saveToFile(buffer: Buffer, filename: string): Promise<string> {
-    const uploadDir = path.join(__dirname, '../../uploads');
+    const uploadDir = process.env.VERCEL
+      ? path.join('/tmp', 'stylu-uploads')
+      : path.join(__dirname, '../../uploads');
     if (!fs.existsSync(uploadDir)) {
       fs.mkdirSync(uploadDir, { recursive: true });
     }
